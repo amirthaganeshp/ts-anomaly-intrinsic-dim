@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Time-Series Anomaly &amp; Intrinsic Dimensionality | ISYE 6405 &amp; 6404</title>
+  <meta name="description" content="Interactive EWMA control chart, AR(p) forecasting, PCA/MLE intrinsic dimensionality, and nonparametric bootstrap CI explorer.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <div class="brand-group">
+        <a class="back-link" href="https://amirthaganeshp.github.io/">← Portfolio</a>
+        <span class="sep">/</span>
+        <span class="brand-title">TS Anomaly &amp; Intrinsic Dim</span>
+      </div>
+      <div class="top-actions">
+        <a class="btn-outline" href="https://github.com/amirthaganeshp/ts-anomaly-intrinsic-dim" target="_blank" rel="noopener">GitHub Repo →</a>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <p class="eyebrow">Georgia Tech ISYE 6405 &amp; 6404 Refactored · SPC, AR(p), PCA &amp; Bootstrap</p>
+      <h1>Time-Series Anomaly &amp; Intrinsic Dimensionality Explorer</h1>
+      <p class="lead">
+        Interactive EWMA control chart, autoregressive forecast overlay, 8-sensor PCA &amp; k-NN MLE intrinsic dimension estimator, and nonparametric percentile bootstrap confidence intervals.
+      </p>
+      <div id="kpiGrid" class="kpi-grid" aria-live="polite"></div>
+    </section>
+
+    <section class="section panel">
+      <div class="sec-head row-between">
+        <div>
+          <h2>EWMA Control Chart &amp; Anomaly Detection</h2>
+          <p>Tune smoothing weight <code>λ</code> and control limit width <code>L</code> to recompute time-varying UCL/LCL bands and flagged out-of-control points live.</p>
+        </div>
+        <label class="check-label"><input id="toggleAr" type="checkbox" checked> Show AR(3) 1-Step Forecast</label>
+      </div>
+
+      <div class="controls-grid">
+        <label class="ctrl-box">
+          <span class="ctrl-top"><span>EWMA Smoothing (λ)</span><strong id="lamVal">0.25</strong></span>
+          <input id="lamInput" type="range" min="0.10" max="0.60" step="0.05" value="0.25">
+        </label>
+        <label class="ctrl-box">
+          <span class="ctrl-top"><span>Control Limit Width (L σ)</span><strong id="multVal">2.7</strong></span>
+          <input id="multInput" type="range" min="2.0" max="3.5" step="0.1" value="2.7">
+        </label>
+      </div>
+
+      <div id="ewmaChart" class="chart-wrap"></div>
+      <div class="legend-row">
+        <span><i class="dot sig"></i> Raw KPI Signal</span>
+        <span><i class="dot ewma"></i> EWMA Smoothed</span>
+        <span><i class="dot lim"></i> UCL / LCL Control Limits</span>
+        <span><i class="dot ar"></i> AR(3) Forecast</span>
+        <span><i class="dot anom"></i> Flagged Anomaly</span>
+      </div>
+    </section>
+
+    <section class="section two-col">
+      <div class="panel">
+        <div class="sec-head">
+          <h2>PCA Scree &amp; Cumulative Variance (8 Sensors)</h2>
+          <p id="pcaSubtitle">Recovering the latent manifold dimensionality from correlated manufacturing telemetry.</p>
+        </div>
+        <div id="pcaBars" class="bars-list"></div>
+      </div>
+
+      <div class="panel">
+        <div class="sec-head">
+          <h2>Nonparametric Bootstrap Mean Distribution</h2>
+          <p id="bootSubtitle">1,000 resamples over the baseline in-control window with 95% percentile CI.</p>
+        </div>
+        <div id="bootChart" class="chart-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>Built from <a href="https://github.com/amirthaganeshp/ts-anomaly-intrinsic-dim" target="_blank" rel="noopener">ts-anomaly-intrinsic-dim</a> · Amirtha Ganesh Pugazhendhi</span>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
